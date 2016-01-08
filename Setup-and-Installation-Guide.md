@@ -68,9 +68,27 @@ Replace the folder ```/jci/gui/apps/emnavi/templates/Compass``` with the folder 
 If you do not want to use navigation, you can freely skip this step.
 UNIX System time in Mazda is reset with each restart (e.g. when the car is turned on), however the hardware clock are always accurate. Graphhopper service, which is used to calculate routes, need Https connection. This cannot be established, when system time is invalid. So a command to synchronize system time with hwclock must be executed while/after system boot.
 
-Place this command into /jci/scripts/jci-log.sh start method *sample code will be added soon*
+Place this command into /jci/bin/jci-log.sh start method 
 
     hwclock -s
+
+**sample code:**
+
+    do_start()
+    {
+        if ! is_running ; then
+            syslog-ng --cfgfile="$CONF_FSPEC" --persist-file="$PERSIST_FSPEC"
+            res=$?
+            if [ $res -eq 0 ] ; then
+                echo "Log started."
+            else
+                echo "ERROR: Log failed to start."
+            fi
+    	    hwclock --hctosys
+        else
+            echo "Log is already running."
+        fi
+    }
 
 ### Patch emnaviApp.js 
 
