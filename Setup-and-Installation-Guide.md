@@ -29,11 +29,14 @@ Download and unzip the latest release. The release package includes the followin
 
 ```sdcard/``` :	Contains the skeleton of the application including the application
 
-Download the latest release here: https://github.com/flyandi/mazda-enhanced-compass/releases 
+Download the latest release here: https://github.com/quaso/mazda-enhanced-compass-routing/releases 
+
+***
+**Distribution package will be available in few days** Temporarily use original one and replace with files in _src_ folder
 
 Direct download https://github.com/flyandi/mazda-enhanced-compass/releases/download/v0.0.3-beta/mazda-enhanced-compass-0.0.3.zip
 
-
+***
 ## Prepare the Mazda Connect Infotainment System
 
 **DO NOT, I REPEAT DO NOT(!), USE THE TOUCHSCREEN OR COMMAND WHEEL DURING THE MODIFICATION OF THESE FILES**
@@ -60,6 +63,14 @@ Replace the folder ```/jci/gui/apps/emnavi/controls/Compass``` with the folder `
 
 Replace the folder ```/jci/gui/apps/emnavi/templates/Compass``` with the folder ```jci/templates/Compass``` from the release package.
 
+### Patch clock
+
+If you do not want to use navigation, you can freely skip this step.
+UNIX System time in Mazda is reset with each restart (e.g. when the car is turned on), however the hardware clock are always accurate. Graphhopper service, which is used to calculate routes, need Https connection. This cannot be established, when system time is invalid. So a command to synchronize system time with hwclock must be executed while/after system boot.
+
+Place this command into /jci/scripts/jci-log.sh start method *sample code will be added soon*
+
+    hwclock -s
 
 ### Patch emnaviApp.js 
 
@@ -111,8 +122,13 @@ I recommend to use a 16GB or 32GB Class 10 SD Card. Make sure the SD Card is for
 
 If you are creating a new SD Card, copy the entire contents of the folder ```sdcard/``` from the release package onto your SD Card. 
 
-If you are upading to a new release, copy the folder ```sdcard/system/``` from the release package and replace it with the one found on your SD Card.
+If you are updating to a new release, copy the folder ```sdcard/system/``` from the release package and replace it with the one found on your SD Card.
 
+### Create settings files
+
+Create ```settings.js``` file in ```system/js``` directory and ```routesCacheFile.js``` in root of the sd card. Use/rename existing example files.
+
+*Editor for routesCacheFile.js will be added*
 
 ### Installing Tiles
 
