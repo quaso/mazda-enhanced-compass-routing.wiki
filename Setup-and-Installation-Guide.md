@@ -70,7 +70,7 @@ UNIX System time in Mazda is reset with each restart (e.g. when the car is turne
 
 Place this command into /jci/bin/jci-log.sh start method 
 
-    hwclock -s
+    hwclock --hctosys
 
 **sample code:**
 
