@@ -31,12 +31,8 @@ Download and unzip the latest release. The release package includes the followin
 
 Download the latest release here: https://github.com/quaso/mazda-enhanced-compass-routing/releases 
 
-***
-**Distribution package will be available in few days** Temporarily use original one and replace with files in _src_ folder
+Direct download https://github.com/quaso/mazda-enhanced-compass-routing/archive/tested.zip
 
-Direct download https://github.com/flyandi/mazda-enhanced-compass/releases/download/v0.0.3-beta/mazda-enhanced-compass-0.0.3.zip
-
-***
 ## Prepare the Mazda Connect Infotainment System
 
 **DO NOT, I REPEAT DO NOT(!), USE THE TOUCHSCREEN OR COMMAND WHEEL DURING THE MODIFICATION OF THESE FILES**
